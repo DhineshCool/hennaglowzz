@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
   instagramUrl: 'https://instagram.com/hennaglowzz',
   locationHint: 'Chennai / Tamil Nadu & Destination Bookings',
   bookingYear: '2027',
-  storageKey: 'hennaglowzz_saved_moodboard',
+  storageKey: 'hennaglowzz_saved_moodboard_v2',
   heroImage: '/images/henna-09.jpg',
   heroInsetImage: '/images/henna-15.webp',
   logoCircle: '/images/logo-circle.png',

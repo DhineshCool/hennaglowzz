@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AftercareTimeline } from './components/AftercareTimeline';
-import { BookingSection } from './components/BookingSection';
+import { InquirySection } from './components/InquirySection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { LookbookGallery } from './components/LookbookGallery';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { MoodboardDrawer } from './components/MoodboardDrawer';
 import { Navbar } from './components/Navbar';
-import { PackageBuilder } from './components/PackageBuilder';
 import { StainGuide } from './components/StainGuide';
 import { TestimonialsFaq } from './components/TestimonialsFaq';
 import { SITE_CONFIG } from './config/siteConfig';
@@ -35,9 +34,9 @@ function loadInitialSavedIds(): Set<string> {
       }
     }
   } catch {
-    // Ignore storage errors and use default starter shortlist.
+    // Ignore storage errors and start with an empty shortlist.
   }
-  return new Set(['HG-BR01', 'HG-AR01']);
+  return new Set();
 }
 
 export default function App() {
@@ -118,14 +117,12 @@ export default function App() {
         <HeroSection />
         <LookbookGallery savedIds={savedIds} onToggleSave={handleToggleSave} />
         <StainGuide />
-        <PackageBuilder
+        <InquirySection
           selection={quoteSelection}
           onChange={setQuoteSelection}
-          onRequestQuote={() =>
-            scrollToBooking('Package preferences attached to your WhatsApp inquiry!')
-          }
+          savedIds={savedIds}
+          onNotify={showToast}
         />
-        <BookingSection selection={quoteSelection} savedIds={savedIds} onNotify={showToast} />
         <AftercareTimeline />
         <TestimonialsFaq />
       </main>
