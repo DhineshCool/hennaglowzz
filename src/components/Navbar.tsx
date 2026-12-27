@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { href: '#home', label: 'Home' },
   { href: '#gallery', label: 'Lookbook' },
   { href: '#stain-guide', label: 'Stain Proof' },
+  { href: '#reviews', label: 'Reviews' },
   { href: '#aftercare', label: 'Aftercare' },
 ];
 

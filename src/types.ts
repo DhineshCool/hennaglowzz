@@ -30,7 +30,11 @@ export interface AftercareStep {
 export interface TestimonialItem {
   name: string;
   occasion: string;
+  source: 'Instagram' | 'WhatsApp';
+  date?: string;
   quote: string;
+  translation?: string;
+  featured?: boolean;
 }
 
 export interface FaqItem {

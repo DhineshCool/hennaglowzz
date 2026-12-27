@@ -232,22 +232,47 @@ export const AFTERCARE_STEPS: AftercareStep[] = [
 
 export const TESTIMONIALS: TestimonialItem[] = [
   {
-    name: 'Keerthana & Naveen',
+    name: 'Kavi',
+    occasion: 'Custom Dudu Bubu Design',
+    source: 'Instagram',
+    date: '5 Dec',
+    featured: true,
+    quote:
+      'I came across your mehendi designs on Instagram and decided to book you—so happy that I did! At the last minute, I requested a Dudu Bubu design, and without any hesitation you happily agreed and created it exactly the way I wanted. Seeing my imagination come to life made me so happy. Your patience, creativity, and dedication truly deserve appreciation.',
+  },
+  {
+    name: 'Bhargavi Dhanasekar',
+    occasion: 'Detailed Bridal Work',
+    source: 'Instagram',
+    date: '22 Sep',
+    featured: true,
+    quote:
+      'A budding mehendi artist with truly extraordinary work! Your creativity, precision, and beautiful detailing are absolutely amazing. Keep shining and creating magic—do check her page @hennaglowzz.',
+  },
+  {
+    name: 'Pavi',
     occasion: 'Bridal Mehndi',
+    source: 'Instagram',
+    date: '13 Dec',
     quote:
-      'Every tiny lotus and our initials came out razor-sharp, and the stain darkened into the deepest maroon right on our wedding morning!',
+      'Thank you so much! I really loved your work. The mehendi design was so beautiful, and you made my special day even more memorable. Highly satisfied with your service!',
   },
   {
-    name: 'Sindhuja R.',
-    occasion: 'Custom Story Bridal',
+    name: 'Kaviya',
+    occasion: 'Bridal Stain & Fine Work',
+    source: 'WhatsApp',
     quote:
-      'Angelin turned our wedding date and temple architecture references into wearable art. Guests could not stop admiring the neatness.',
+      'Mehandi nalla irrundhudu maa. Stain nalla achu, after wash even two days ku nalla stained aah irrundhudu. I liked the designs—it was very minute and great work.',
+    translation:
+      'The mehndi turned out great! The stain darkened well and stayed rich even two days after washing.',
   },
   {
-    name: 'Priyanka M.',
-    occasion: 'Baby Shower & Family',
+    name: 'Verified Bridal Client',
+    occasion: 'Bridal Mehndi',
+    source: 'Instagram',
+    date: '5 Dec',
     quote:
-      'Super calming energy, crisp neat lines, and gorgeous custom Mom & Dad tribute designs that stayed rich for days.',
+      "I'm extremely happy with the mehandi work. They did an amazing job exactly as I had expected. The designs were beautiful, neat, and perfectly done. Truly satisfied and highly recommended!",
   },
 ];
 
