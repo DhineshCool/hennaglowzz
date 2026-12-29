@@ -17,4 +17,6 @@ export const SITE_CONFIG = {
   heroInsetImage: '/images/henna-15.webp',
   logoCircle: '/images/logo-circle.png',
   logoSquare: '/images/logo-square.png',
+  organicConesFan: '/images/organic-cones-fan.jpg',
+  organicConesPack: '/images/organic-cones-pack.jpg',
 } as const;

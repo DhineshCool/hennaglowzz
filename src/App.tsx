@@ -7,6 +7,7 @@ import { LookbookGallery } from './components/LookbookGallery';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { MoodboardDrawer } from './components/MoodboardDrawer';
 import { Navbar } from './components/Navbar';
+import { OrganicConesSection } from './components/OrganicConesSection';
 import { StainGuide } from './components/StainGuide';
 import { TestimonialsFaq } from './components/TestimonialsFaq';
 import { SITE_CONFIG } from './config/siteConfig';
@@ -117,6 +118,7 @@ export default function App() {
         <HeroSection />
         <LookbookGallery savedIds={savedIds} onToggleSave={handleToggleSave} />
         <StainGuide />
+        <OrganicConesSection onNotify={showToast} />
         <InquirySection
           selection={quoteSelection}
           onChange={setQuoteSelection}
