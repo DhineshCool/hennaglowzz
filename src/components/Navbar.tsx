@@ -1,28 +1,41 @@
 import { ArrowRight, Heart, Moon, Sun } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import type { PageId } from '../types';
 
 interface NavbarProps {
+  activePage: PageId;
+  onNavigate: (page: PageId, anchorId?: string) => void;
   isDark: boolean;
   onToggleTheme: () => void;
   savedCount: number;
   onOpenMoodboard: () => void;
 }
 
-const NAV_LINKS = [
-  { href: '#home', label: 'Home' },
-  { href: '#gallery', label: 'Lookbook' },
-  { href: '#cones', label: 'Cones' },
-  { href: '#stain-guide', label: 'Stain Proof' },
-  { href: '#reviews', label: 'Reviews' },
-  { href: '#aftercare', label: 'Aftercare' },
+const NAV_LINKS: { page: PageId; label: string; anchorId?: string }[] = [
+  { page: 'home', label: 'Home' },
+  { page: 'lookbook', label: 'Lookbook' },
+  { page: 'cones', label: 'Cones' },
+  { page: 'home', label: 'Reviews', anchorId: 'reviews' },
+  { page: 'cones', label: 'Aftercare', anchorId: 'aftercare' },
 ];
 
-export function Navbar({ isDark, onToggleTheme, savedCount, onOpenMoodboard }: NavbarProps) {
+export function Navbar({
+  activePage,
+  onNavigate,
+  isDark,
+  onToggleTheme,
+  savedCount,
+  onOpenMoodboard,
+}: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 theme-glass border-b">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         {/* Brand Logo */}
-        <a href="#home" className="flex items-center gap-2.5 group shrink-0">
+        <button
+          type="button"
+          onClick={() => onNavigate('home')}
+          className="flex items-center gap-2.5 group shrink-0 text-left"
+        >
           <img
             src={SITE_CONFIG.logoCircle}
             alt={`${SITE_CONFIG.brandName} by ${SITE_CONFIG.artistName} logo`}
@@ -36,19 +49,27 @@ export function Navbar({ isDark, onToggleTheme, savedCount, onOpenMoodboard }: N
               by {SITE_CONFIG.artistName}
             </div>
           </div>
-        </a>
+        </button>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium theme-muted">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="hover:text-emeraldBot dark:hover:text-amberGold transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
+          {NAV_LINKS.map((link) => {
+            const isPrimaryActive = !link.anchorId && activePage === link.page;
+            return (
+              <button
+                key={link.label}
+                type="button"
+                onClick={() => onNavigate(link.page, link.anchorId)}
+                className={`transition-colors ${
+                  isPrimaryActive
+                    ? 'theme-accent-text font-semibold'
+                    : 'theme-muted hover:text-emeraldBot dark:hover:text-amberGold'
+                }`}
+              >
+                {link.label}
+              </button>
+            );
+          })}
         </nav>
 
         {/* Right Controls */}
@@ -76,13 +97,14 @@ export function Navbar({ isDark, onToggleTheme, savedCount, onOpenMoodboard }: N
             </span>
           </button>
 
-          <a
-            href="#booking"
+          <button
+            type="button"
+            onClick={() => onNavigate('book')}
             className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full theme-accent-bg text-xs font-semibold tracking-wide transition-all shadow-sm"
           >
             <span>Inquire Now</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+          </button>
         </div>
       </div>
     </header>

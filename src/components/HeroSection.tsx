@@ -1,7 +1,12 @@
 import { ArrowRight, Leaf, Sparkles, Star } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import type { PageId } from '../types';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onNavigate: (page: PageId) => void;
+}
+
+export function HeroSection({ onNavigate }: HeroSectionProps) {
   return (
     <section
       id="home"
@@ -54,20 +59,22 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="#booking"
+            <button
+              type="button"
+              onClick={() => onNavigate('book')}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full theme-accent-bg text-sm font-semibold transition-all shadow-lg"
             >
               <span>Check Date &amp; Get Quote</span>
               <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="#gallery"
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('lookbook')}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full theme-card text-sm font-semibold theme-text hover:border-amberGold/60 transition-all"
             >
               <Sparkles className="w-4 h-4 theme-gold-text" />
               <span>Explore Lookbook</span>
-            </a>
+            </button>
           </div>
 
           {/* Trust Highlights */}

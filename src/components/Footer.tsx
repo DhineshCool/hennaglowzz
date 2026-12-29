@@ -1,7 +1,12 @@
 import { Instagram, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import type { PageId } from '../types';
 
-export function Footer() {
+interface FooterProps {
+  onNavigate: (page: PageId) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="py-12 pb-28 md:pb-12 px-4 sm:px-6 text-center text-xs theme-muted theme-surface border-t theme-border">
       <div className="max-w-4xl mx-auto space-y-3">
@@ -25,13 +30,14 @@ export function Footer() {
             <Instagram className="w-3.5 h-3.5 theme-accent-text" />
             <span>{SITE_CONFIG.instagramHandle}</span>
           </a>
-          <a
-            href="#booking"
+          <button
+            type="button"
+            onClick={() => onNavigate('book')}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full theme-card hover:border-amberGold/50 transition-colors font-semibold theme-text"
           >
             <MessageCircle className="w-3.5 h-3.5 theme-accent-text" />
             <span>WhatsApp {SITE_CONFIG.artistName}</span>
-          </a>
+          </button>
         </div>
 
         <p className="pt-4 opacity-70">

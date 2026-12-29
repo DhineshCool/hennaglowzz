@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AftercareTimeline } from './components/AftercareTimeline';
-import { InquirySection } from './components/InquirySection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { HomeHighlights } from './components/HomeHighlights';
+import { InquirySection } from './components/InquirySection';
 import { LookbookGallery } from './components/LookbookGallery';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { MoodboardDrawer } from './components/MoodboardDrawer';
@@ -12,7 +13,7 @@ import { StainGuide } from './components/StainGuide';
 import { TestimonialsFaq } from './components/TestimonialsFaq';
 import { SITE_CONFIG } from './config/siteConfig';
 import { DESIGNS, PACKAGE_TIERS } from './data/hennaData';
-import type { HennaDesign, QuoteSelection } from './types';
+import type { HennaDesign, PageId, QuoteSelection } from './types';
 
 function loadInitialSavedIds(): Set<string> {
   const validIds = new Set(DESIGNS.map((d) => d.id));
@@ -40,8 +41,22 @@ function loadInitialSavedIds(): Set<string> {
   return new Set();
 }
 
+function parsePageFromHash(hash: string): { page: PageId; anchorId?: string } {
+  const clean = hash.replace(/^#/, '').toLowerCase();
+  if (clean === 'lookbook' || clean === 'gallery') return { page: 'lookbook' };
+  if (clean === 'cones') return { page: 'cones' };
+  if (clean === 'aftercare') return { page: 'cones', anchorId: 'aftercare' };
+  if (clean === 'book' || clean === 'booking' || clean === 'packages') return { page: 'book' };
+  if (clean === 'reviews') return { page: 'home', anchorId: 'reviews' };
+  if (clean === 'stain-guide') return { page: 'home', anchorId: 'stain-guide' };
+  return { page: 'home' };
+}
+
 export default function App() {
   const [isDark, setIsDark] = useState(true);
+  const [activePage, setActivePage] = useState<PageId>(() =>
+    typeof window !== 'undefined' ? parsePageFromHash(window.location.hash).page : 'home'
+  );
   const [savedIds, setSavedIds] = useState<Set<string>>(() => loadInitialSavedIds());
   const [isMoodboardOpen, setIsMoodboardOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -68,6 +83,39 @@ export default function App() {
       // Ignore storage errors.
     }
   }, [savedIds]);
+
+  const navigate = useCallback((page: PageId, anchorId?: string) => {
+    setActivePage(page);
+    const nextHash = anchorId ? `#${anchorId}` : `#${page}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
+    if (anchorId) {
+      window.requestAnimationFrame(() => {
+        window.setTimeout(() => {
+          document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 40);
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const { page, anchorId } = parsePageFromHash(window.location.hash);
+      setActivePage(page);
+      if (anchorId) {
+        window.setTimeout(() => {
+          document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 40);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -100,38 +148,58 @@ export default function App() {
     [showToast]
   );
 
-  const scrollToBooking = useCallback((notice: string) => {
-    document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
-    showToast(notice);
-  }, [showToast]);
-
   return (
-    <div className="min-h-screen theme-bg theme-text">
+    <div className="min-h-screen theme-bg theme-text flex flex-col">
       <Navbar
+        activePage={activePage}
+        onNavigate={navigate}
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
         savedCount={savedIds.size}
         onOpenMoodboard={() => setIsMoodboardOpen(true)}
       />
 
-      <main>
-        <HeroSection />
-        <LookbookGallery savedIds={savedIds} onToggleSave={handleToggleSave} />
-        <StainGuide />
-        <OrganicConesSection onNotify={showToast} />
-        <InquirySection
-          selection={quoteSelection}
-          onChange={setQuoteSelection}
-          savedIds={savedIds}
-          onNotify={showToast}
-        />
-        <AftercareTimeline />
-        <TestimonialsFaq />
+      <main className="flex-1">
+        {activePage === 'home' && (
+          <>
+            <HeroSection onNavigate={navigate} />
+            <HomeHighlights onNavigate={navigate} />
+            <StainGuide />
+            <TestimonialsFaq />
+          </>
+        )}
+
+        {activePage === 'lookbook' && (
+          <LookbookGallery
+            savedIds={savedIds}
+            onToggleSave={handleToggleSave}
+            onNavigate={navigate}
+          />
+        )}
+
+        {activePage === 'cones' && (
+          <>
+            <OrganicConesSection onNotify={showToast} />
+            <AftercareTimeline />
+          </>
+        )}
+
+        {activePage === 'book' && (
+          <InquirySection
+            selection={quoteSelection}
+            onChange={setQuoteSelection}
+            savedIds={savedIds}
+            onNavigate={navigate}
+            onNotify={showToast}
+          />
+        )}
       </main>
 
-      <Footer />
+      <Footer onNavigate={navigate} />
 
       <MobileBottomNav
+        activePage={activePage}
+        onNavigate={navigate}
         savedCount={savedIds.size}
         onOpenMoodboard={() => setIsMoodboardOpen(true)}
       />
@@ -144,7 +212,8 @@ export default function App() {
         shareUrl={shareUrl}
         onSendToBooking={() => {
           setIsMoodboardOpen(false);
-          scrollToBooking('Saved designs attached to your inquiry!');
+          navigate('book');
+          showToast('Saved designs attached to your inquiry!');
         }}
         onCopySuccess={showToast}
       />

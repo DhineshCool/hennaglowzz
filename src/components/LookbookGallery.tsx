@@ -2,14 +2,15 @@ import { useState } from 'react';
 import { Expand, Heart, MessageCircle, Sparkles, X } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { DESIGNS, DESIGN_CATEGORIES } from '../data/hennaData';
-import type { DesignCategory, HennaDesign } from '../types';
+import type { DesignCategory, HennaDesign, PageId } from '../types';
 
 interface LookbookGalleryProps {
   savedIds: Set<string>;
   onToggleSave: (design: HennaDesign) => void;
+  onNavigate: (page: PageId) => void;
 }
 
-export function LookbookGallery({ savedIds, onToggleSave }: LookbookGalleryProps) {
+export function LookbookGallery({ savedIds, onToggleSave, onNavigate }: LookbookGalleryProps) {
   const [activeCategory, setActiveCategory] = useState<DesignCategory>('All');
   const [lightboxItem, setLightboxItem] = useState<HennaDesign | null>(null);
 
@@ -59,14 +60,14 @@ export function LookbookGallery({ savedIds, onToggleSave }: LookbookGalleryProps
           </div>
         </div>
 
-        {/* Photo Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Photo Grid — 2 columns on mobile to cut scrolling in half */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {filtered.map((item) => {
             const isSaved = savedIds.has(item.id);
             return (
               <article
                 key={item.id}
-                className="theme-card rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col"
+                className="theme-card rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col"
               >
                 <div className="relative aspect-[4/5] bg-mossDark overflow-hidden">
                   <img
@@ -79,17 +80,17 @@ export function LookbookGallery({ savedIds, onToggleSave }: LookbookGalleryProps
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/25" />
 
                   {/* Design Code Badge */}
-                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm text-[11px] font-mono text-amberGold tracking-wide border border-white/10">
+                  <span className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/55 backdrop-blur-sm text-[9px] sm:text-[11px] font-mono text-amberGold tracking-wide border border-white/10">
                     {item.code}
                   </span>
 
                   {/* Action Buttons */}
-                  <div className="absolute top-3.5 right-3.5 flex items-center gap-2">
+                  <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 flex items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
                       onClick={() => setLightboxItem(item)}
                       aria-label={`View full size photo of ${item.title}`}
-                      className="w-9 h-9 rounded-full bg-black/55 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/75 transition-colors"
+                      className="hidden sm:flex w-9 h-9 rounded-full bg-black/55 backdrop-blur-sm text-white items-center justify-center hover:bg-black/75 transition-colors"
                     >
                       <Expand className="w-4 h-4" />
                     </button>
@@ -97,10 +98,10 @@ export function LookbookGallery({ savedIds, onToggleSave }: LookbookGalleryProps
                       type="button"
                       onClick={() => onToggleSave(item)}
                       aria-label={isSaved ? `Remove ${item.title} from moodboard` : `Save ${item.title} to moodboard`}
-                      className="w-9 h-9 rounded-full bg-black/55 backdrop-blur-sm flex items-center justify-center transition-transform active:scale-90 hover:bg-black/75"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/55 backdrop-blur-sm flex items-center justify-center transition-transform active:scale-90 hover:bg-black/75"
                     >
                       <Heart
-                        className={`w-4 h-4 ${
+                        className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
                           isSaved ? 'text-rose-400 fill-rose-400' : 'text-white'
                         }`}
                       />
@@ -108,25 +109,27 @@ export function LookbookGallery({ savedIds, onToggleSave }: LookbookGalleryProps
                   </div>
 
                   {/* Category Overlay Tag */}
-                  <span className="absolute bottom-3 left-3.5 px-2.5 py-1 rounded-full bg-mossDark/75 backdrop-blur-sm text-[10px] uppercase tracking-[0.18em] text-[#F2F5EF] font-semibold">
+                  <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-mossDark/75 backdrop-blur-sm text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#F2F5EF] font-semibold">
                     {item.category}
                   </span>
                 </div>
 
-                <div className="p-4 flex items-start justify-between gap-3 flex-1">
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold leading-tight theme-text">
+                <div className="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3 flex-1">
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-base sm:text-xl font-semibold leading-tight theme-text">
                       {item.title}
                     </h3>
-                    <p className="text-xs theme-muted mt-1 leading-relaxed">{item.note}</p>
-                    <div className="text-[11px] font-medium theme-gold-text mt-2">
-                      Est. session: {item.duration}
+                    <p className="hidden sm:block text-xs theme-muted mt-1 leading-relaxed">
+                      {item.note}
+                    </p>
+                    <div className="text-[10px] sm:text-[11px] font-medium theme-gold-text mt-1 sm:mt-2">
+                      Est. {item.duration}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => onToggleSave(item)}
-                    className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                    className={`shrink-0 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors self-start ${
                       isSaved
                         ? 'border-amberGold/50 bg-emeraldBot/15 dark:bg-amberGold/15 theme-accent-text'
                         : 'theme-surface theme-border theme-muted hover:text-emeraldBot dark:hover:text-amberGold'
@@ -239,13 +242,16 @@ export function LookbookGallery({ savedIds, onToggleSave }: LookbookGalleryProps
                       : 'Save to Moodboard'}
                   </span>
                 </button>
-                <a
-                  href="#booking"
-                  onClick={() => setLightboxItem(null)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLightboxItem(null);
+                    onNavigate('book');
+                  }}
                   className="w-full py-3 rounded-full theme-surface border theme-border text-sm font-semibold theme-text inline-flex items-center justify-center hover:border-amberGold/50 transition-colors"
                 >
                   Inquire for This Style
-                </a>
+                </button>
               </div>
             </div>
           </div>

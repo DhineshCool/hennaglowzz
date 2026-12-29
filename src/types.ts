@@ -1,3 +1,5 @@
+export type PageId = 'home' | 'lookbook' | 'cones' | 'book';
+
 export type DesignCategory = 'All' | 'Bridal' | 'Arabic' | 'Minimalist' | 'Festive';
 
 export interface HennaDesign {

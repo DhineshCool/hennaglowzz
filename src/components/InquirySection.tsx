@@ -2,7 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { Check, Copy, ExternalLink, Mail, MessageCircle, Sparkles } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { DESIGNS, PACKAGE_TIERS } from '../data/hennaData';
-import type { ConePreference, QuoteSelection } from '../types';
+import type { ConePreference, PageId, QuoteSelection } from '../types';
 
 const CONE_OPTIONS: { value: ConePreference; label: string; hint: string }[] = [
   { value: 'Natural Cones', label: 'Natural Cones', hint: '48h deep maroon stain' },
@@ -14,10 +14,17 @@ interface InquirySectionProps {
   selection: QuoteSelection;
   onChange: (next: QuoteSelection) => void;
   savedIds: Set<string>;
+  onNavigate: (page: PageId) => void;
   onNotify: (msg: string) => void;
 }
 
-export function InquirySection({ selection, onChange, savedIds, onNotify }: InquirySectionProps) {
+export function InquirySection({
+  selection,
+  onChange,
+  savedIds,
+  onNavigate,
+  onNotify,
+}: InquirySectionProps) {
   const [name, setName] = useState('');
   const [date, setDate] = useState('2027-03-18');
   const [city, setCity] = useState('');
@@ -347,12 +354,13 @@ Could you please share availability and custom quote details?`;
                   <label htmlFor="book-codes" className="block text-xs font-semibold theme-text">
                     Saved Design Codes (from Moodboard)
                   </label>
-                  <a
-                    href="#gallery"
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('lookbook')}
                     className="text-[11px] font-semibold theme-accent-text hover:underline"
                   >
                     {savedIds.size > 0 ? 'Add more →' : 'Browse lookbook →'}
-                  </a>
+                  </button>
                 </div>
                 <input
                   id="book-codes"
